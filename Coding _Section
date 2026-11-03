@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+public class Calculator {
+	public static void main(String[] args) {
+		Scanner input = new Scanner(System.in);
+
+		System.out.print("Enter first number: ");
+		if (!input.hasNextDouble()) {
+			System.out.println("Error: Please enter a valid number.");
+			input.close();
+			return;
+		}
+		double first = input.nextDouble();
+
+		System.out.print("Enter an operator (+, -, *, /): ");
+		String operator = input.next();
+
+		System.out.print("Enter second number: ");
+		if (!input.hasNextDouble()) {
+			System.out.println("Error: Please enter a valid number.");
+			input.close();
+			return;
+		}
+		double second = input.nextDouble();
+
+		switch (operator) {
+			case "+":
+				System.out.println("Result: " + (first + second));
+				break;
+			case "-":
+				System.out.println("Result: " + (first - second));
+				break;
+			case "*":
+				System.out.println("Result: " + (first * second));
+				break;
+			case "/":
+				if (second == 0) {
+					System.out.println("Error: Cannot divide by zero.");
+				} else {
+					System.out.println("Result: " + (first / second));
+				}
+				break;
+			default:
+				System.out.println("Error: Unsupported operator.");
+		}
+
+		input.close();
+	}
+}
