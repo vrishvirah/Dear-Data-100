@@ -1,49 +1,21 @@
-import java.util.Scanner;
+float maxKg = 150;
+float maxRadius = 250;
 
-public class Calculator {
-	public static void main(String[] args) {
-		Scanner input = new Scanner(System.in);
+void setup() {
+  size(600, 600);
+}
 
-		System.out.print("Enter first number: ");
-		if (!input.hasNextDouble()) {
-			System.out.println("Error: Please enter a valid number.");
-			input.close();
-			return;
-		}
-		double first = input.nextDouble();
+void draw() {
+  background(20);
+  stroke(120);
 
-		System.out.print("Enter an operator (+, -, *, /): ");
-		String operator = input.next();
+  line(300, 50, 300, 550);    // up and down
+  line(50, 300, 550, 300);    // left and right
+  line(123, 123, 477, 477);   // diagonal one way
+  line(477, 123, 123, 477);   // diagonal the other way
 
-		System.out.print("Enter second number: ");
-		if (!input.hasNextDouble()) {
-			System.out.println("Error: Please enter a valid number.");
-			input.close();
-			return;
-		}
-		double second = input.nextDouble();
-
-		switch (operator) {
-			case "+":
-				System.out.println("Result: " + (first + second));
-				break;
-			case "-":
-				System.out.println("Result: " + (first - second));
-				break;
-			case "*":
-				System.out.println("Result: " + (first * second));
-				break;
-			case "/":
-				if (second == 0) {
-					System.out.println("Error: Cannot divide by zero.");
-				} else {
-					System.out.println("Result: " + (first / second));
-				}
-				break;
-			default:
-				System.out.println("Error: Unsupported operator.");
-		}
-
-		input.close();
-	}
+  // one dot: deadlift on the right spoke
+  float r = weightToRadius(120);
+  fill(80, 200, 255);
+  ellipse(300 + r, 300, 12, 12);
 }
