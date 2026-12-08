@@ -1,1 +1,44 @@
+// One spoke = one gym movement
+class Spoke {
+  String name;
+  int max;
+  float angle;
+  LiftDot[] dots = new LiftDot[10];
 
+  // Change these to move the dots closer or further apart
+  float inner = 50;    // nearest dot position
+  float outer = 255;   // furthest dot position
+
+  Spoke(String name, int max, float angle, color c, float[] kgs, String[] days) {
+    this.name = name;
+    this.max = max;
+    this.angle = angle;
+    for (int i = 0; i < 10; i++) {
+      dots[i] = new LiftDot(angle, radiusFor(i, kgs[i]), kgs[i], days[i], c);
+    }
+  }
+
+  // Blends even spacing with true weight spacing
+  float radiusFor(int step, float kg) {
+    float even = map(step, 0, 9, inner, outer);
+    float scaled = map(kg, 0, max, inner, outer);
+    return lerp(even, scaled, blend);
+  }
+
+  void display() {
+    // Spoke line, leaving a gap for 0kg
+    stroke(120);
+    line(400 + cos(angle) * 28, 400 + sin(angle) * 28,
+         400 + cos(angle) * (outer + 12), 400 + sin(angle) * (outer + 12));
+
+    // Label just past the end of the line
+    fill(200);
+    textSize(13);
+    text(name + "\nmax " + max + "kg",
+         400 + cos(angle) * (outer + 50), 400 + sin(angle) * (outer + 50));
+
+    for (LiftDot d : dots) {
+      d.display();
+    }
+  }
+}
