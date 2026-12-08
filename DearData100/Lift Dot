@@ -1,1 +1,31 @@
+// One dot = one data item
+class LiftDot {
+  float x, y, kg;
+  String date;
+  color c;
 
+  LiftDot(float angle, float r, float kg, String date, color c) {
+    x = 400 + cos(angle) * r;
+    y = 400 + sin(angle) * r;
+    this.kg = kg;
+    this.date = date;
+    this.c = c;
+  }
+
+  // Normal size
+  void display() {
+    stroke(20);
+    fill(c);
+    ellipse(x, y, 11, 11);
+  }
+
+  // Hover size, with weight and date
+  void displayBig() {
+    stroke(255);
+    fill(c);
+    ellipse(x, y, 80, 80);
+    fill(0);
+    textSize(14);
+    text(kg + "kg\n" + date, x, y);
+  }
+}
